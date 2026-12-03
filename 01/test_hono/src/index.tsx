@@ -2,8 +2,40 @@ import { Hono } from 'hono'
 import { renderer } from './renderer'
 import { Pool } from "pg"
 
-
 const app = new Hono()
+
+export type ResultRegisterRequest = {//登録用ひな形
+  gameTitle: string;
+  userId: number;
+  songTitle: number;
+  difficulty: string;
+
+  playMode?: string;
+  judgementJson: Record<string, number>;
+  rawScore: number;
+  rate: number;
+  rank?: string;
+  lamp: string;
+  playedAt: string;
+}
+
+export type ResultSearchRequest = {//検索用ひな形
+  gameTitle: string;
+  songTitle?: string[];
+  difficulty?: string[];
+
+  minLevel?: number;
+  maxLevel?: number;
+
+  playMode?: string[];
+  lamp?: string[];
+
+  minRate?: number;
+  maxRate?: number;
+  
+  playedAfter?: string;
+  playedBefore?: string;
+}
 
 app.use(renderer)
 
@@ -20,17 +52,20 @@ app.get("/games", (c) =>{
   ]);
 });
 
-app.post("/post_result", async (c) =>{
+app.post("/upload_results", async (c) =>{
   const body = await c.req.json();
-  // pythonに送
+  // pythonに送信
   // 返ってきたOCR結果をデータベースに登録
+
   return c.json({ received: body})
 })
 
+/*app.get("/get_results", (c) =>{
+  const queries = c.req.query();
 
+  
 
+})*/
 
-
-app.get("/games", )
 
 export default app
