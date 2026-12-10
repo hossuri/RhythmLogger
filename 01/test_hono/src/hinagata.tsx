@@ -4,7 +4,7 @@ export type ResultOCRRequest = {//OCR用ひな形
   imageFiles: File[]
 }
 
-export type ResultOCRResponse = {//OCRからの返り値想定
+export type ResultOCRResponse = {//OCRからの返り値想定 別でエラーはいたフラグとかも作ろうかな
   gameId: Number;
   userId: number;
   songTitle: string;
@@ -21,9 +21,11 @@ export type ResultOCRResponse = {//OCRからの返り値想定
 
 export type ResultRegisterRequest = {//データベースに投げるひな形
   userId: Number;
-  chartId: Number;
+  gameId: Number;
+  songTitle: string;
+  difficulty: string;
   playMode?: string;
-  judgemntJson: Record<string, number>;
+  judgementJson: Record<string, number>;
   rawScore: number;
   rate: number;
   rank?: string;
@@ -32,7 +34,7 @@ export type ResultRegisterRequest = {//データベースに投げるひな形
 }
 
 export type ResultSearchRequest = {//フロントから飛んでくる検索用ひな形
-  gameTitle: string;
+  gameId: Number;
   userId: Number;
   songTitle?: string[];
   difficulty?: string[];
