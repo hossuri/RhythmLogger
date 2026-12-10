@@ -128,7 +128,7 @@ app.post("/upload_results", async (c) =>{
 
 
   return c.json({ received: body})
-  })
+  });
 
 /*app.get("/get_results", (c) =>{
   const queries = c.req.query();
