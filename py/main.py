@@ -3,17 +3,6 @@ import cv2
 import json
 import saitohkosuke
 import time
-from PIL import Image
-
-cropTitle = (625, 40, 1500, 80)
-cropDifficulty = (650, 105, 840, 160)
-cropPerfect = (440, 630, 880, 700)
-cropGreat = (440, 700, 880, 770)
-cropGood = (440, 770, 880, 840)
-cropBad = (440, 840, 880, 910)
-cropMiss = (910, 840, 880, 980)
-
-cropList = [cropTitle, cropDifficulty, cropPerfect, cropGreat, cropGood, cropBad, cropMiss]
 
 BASE_DIR = os.path.dirname(__file__)
 
@@ -35,10 +24,9 @@ images = []
 for i in imgs:
     images.append(cv2.imread(i))
 
-
 start = time.perf_counter()
 
-print(saitohkosuke.createResponse(images, 0, 0, "solo"))
+print(saitohkosuke.createResponse(0, 0, images, "solo"))
 
 elapsed = time.perf_counter() - start
 print(f"{elapsed:.4f} 秒")

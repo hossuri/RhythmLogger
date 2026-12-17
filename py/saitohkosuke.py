@@ -6,12 +6,14 @@ from PIL import Image
 import difflib
 from decimal import Decimal, ROUND_DOWN
 import json
+import numpy as np
+import base64
 
 songs = ["六兆年と一夜物語", "千本桜", "メルト", "ワールドイズマイン", "テオ", "初音ミクの激唱", "Tell Your World", "星界ちゃんと可不ちゃんのおつかい合騒曲", "初音ミクの消失", "ÅMARA(大未来電脳)", "ULTIM@TE☆BE∀M!!", "M@GICAL☆CURE! LOVE ♥ SHOT!", "初音狂奏曲第01番「彗惺」", "地球最後の告白を"]
 difficulty = ["EASY", "NORMAL", "HARD", "EXPERT", "MASTER", "APPEND"]
 hantei = ["PERFECT", "GREAT", "GOOD", "BAD", "MISS"]
 
-pyocr.tesseract.TESSERACT_CMD = pyocr.tesseract.TESSERACT_CMD = r"C:\soft\Tesseract\tesseract.exe"
+pyocr.tesseract.TESSERACT_CMD = r"C:\soft\Tesseract\tesseract.exe"
 
 tools = pyocr.get_available_tools()
 tool = tools[0]
@@ -19,12 +21,13 @@ tool = tools[0]
 titleBuilder = pyocr.builders.TextBuilder(tesseract_layout = 7)
 diffBuilder = pyocr.builders.TextBuilder(tesseract_layout = 7)
 scoreBuilder = pyocr.builders.TextBuilder(tesseract_layout = 7)
+scoreBuilder.tesseract_configs.append("tessedit_char_whitelist=0123456789")
 
 def matchStr(text, list):
     matches = difflib.get_close_matches(text, list, n=1, cutoff=0.0)
     return matches[0] if matches else None
 
-def OCRResult(img, gameId, userId, playMode):
+def OCRResult(gameId, userId, img, playMode):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     
     diff = tool.image_to_string(Image.fromarray(img[105:160, 650:840]), lang="eng", builder=diffBuilder)
@@ -62,9 +65,11 @@ def OCRResult(img, gameId, userId, playMode):
     diff = matchStr(diff, difficulty)
 
     for i in range (5):
-        img_int = img[top+74*i: bottom+70*i, 680: 860]
+        img_int = img[top+70*i: bottom+70*i, 680: 860]
         img_int = Image.fromarray(img_int)
-        count = int(tool.image_to_string(img_int, lang="eng", builder = scoreBuilder))
+        raw_text = tool.image_to_string(img_int, lang="eng", builder = scoreBuilder)
+        digits = "".join(filter(str.isdigit, raw_text))
+        count = int(digits) if digits else 0       
         judge.append(count)
         judgementJson[hantei[i]] = count
 
@@ -101,9 +106,12 @@ def OCRResult(img, gameId, userId, playMode):
 
     return hina
 
-def createResponse(images, gameId, userId, playMode):
+def createResponse(gameId, userId, images, playMode):
     listJson = []
     for i in images:
-        listJson.append(OCRResult(i, gameId, userId, playMode))
+        imgBytes = base64.b64decode(i)
+        np_arr = np.frombuffer(imgBytes, dtype=np.uint8)
+        img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+        listJson.append(OCRResult(gameId, userId, img, playMode))
 
     return listJson
