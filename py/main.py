@@ -15,7 +15,8 @@ pyocr.tesseract.TESSERACT_CMD = pyocr.tesseract.TESSERACT_CMD = r"C:\soft\Tesser
 tools = pyocr.get_available_tools()
 tool = tools[0]
 
-builder = pyocr.builders.TextBuilder()
+titleBuilder = pyocr.builders.TextBuilder(tesseract_layout = 7)
+scoreBuilder = pyocr.builders.TextBuilder(tesseract_layout = 1)
 
 img1 = os.path.join(BASE_DIR, "img", "IMG_7561.PNG")
 img2 = os.path.join(BASE_DIR, "img", "IMG_7562.PNG")
@@ -32,9 +33,21 @@ for i in range(len(imgs)):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     th, img = cv2.threshold(img, 230, 255, cv2.THRESH_OTSU)
 
-    cv2.imwrite(os.path.join(BASE_DIR, "gray", str(i)+".png"), img[610:980 ,440 : 880])
-    # cv2.imwrite(os.path.join(BASE_DIR, "gray", str(i)+".png"), img[40:80 ,625 : 1500])
+    #img = Image.fromarray(img)
 
-    img = Image.open(os.path.join(BASE_DIR, "gray", str(i)+".png"))
+    #cv2.imwrite(os.path.join(BASE_DIR, "gray", str(i)+".png"), img[610:980 ,440 : 880])
+    cv2.imwrite(os.path.join(BASE_DIR, "gray", str(i)+".png"), img[40:80 ,625 : 1200])
+
+    #cv2.imwrite(os.path.join(BASE_DIR, "gray", str(i)+".png"), img)
+
+    img_title = img[40:80, 625:1500]
+
+    img_int = img[610:980 ,440 : 880]
+
+    img_title = Image.fromarray(img_title)
+    img_int = Image.fromarray(img_int)
+
+    #img = Image.open(os.path.join(BASE_DIR, "gray", str(i)+".png"))
     print("==================================================")
-    print(tool.image_to_string(img, lang="eng", builder = builder))
+    print(tool.image_to_string(img_title, lang="jpn", builder = titleBuilder))
+    print(tool.image_to_string(img_int, lang="eng", builder = scoreBuilder))
