@@ -1,12 +1,8 @@
 export type ResultOCRRequest = {//OCR用ひな形
-  gameId: number;
-  userId: number;
   imageFiles: File[]
 }
 
 export type ResultOCRResponse = {//OCRからの返り値想定 別でエラーはいたフラグとかも作ろうかな
-  gameId: Number;
-  userId: number;
   songTitle: string;
   difficulty: string;
 
@@ -14,9 +10,7 @@ export type ResultOCRResponse = {//OCRからの返り値想定 別でエラー�
   judgementJson: Record<string, number>;
   rawScore: number;
   rate: number;
-  rank?: string;
   lamp?: string;
-  playedAt: string;
 }
 
 export type ResultRegisterRequest = {//データベースに投げるひな形
