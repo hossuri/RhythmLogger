@@ -35,15 +35,6 @@ images = []
 for i in imgs:
     images.append(cv2.imread(i))
 
-croppedImages = []
-
-for i in images:
-    img = Image.fromarray()
-    tmp=[]
-    for j in cropList:
-        tmp.append(img.crop(j))
-    croppedImages.append(tmp)
-
 
 start = time.perf_counter()
 
