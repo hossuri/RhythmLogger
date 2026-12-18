@@ -1,6 +1,5 @@
 import { Hono } from 'hono'
 import { renderer } from './renderer'
-import { db } from "./db";
 import * as hinagata from "./hinagata"
 import * as toOCR from "./sendToOCR"
 import * as toDB from "./registerResults"
