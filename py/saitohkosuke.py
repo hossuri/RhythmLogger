@@ -1,13 +1,10 @@
-import os
 import cv2
 import pyocr
 import pyocr.builders
 from PIL import Image
 import difflib
 from decimal import Decimal, ROUND_DOWN
-import json
 import numpy as np
-import base64
 
 songs = ["六兆年と一夜物語", "千本桜", "メルト", "ワールドイズマイン", "テオ", "初音ミクの激唱", "Tell Your World", "星界ちゃんと可不ちゃんのおつかい合騒曲", "初音ミクの消失", "ÅMARA(大未来電脳)", "ULTIM@TE☆BE∀M!!", "M@GICAL☆CURE! LOVE ♥ SHOT!", "初音狂奏曲第01番「彗惺」", "地球最後の告白を"]
 difficulty = ["EASY", "NORMAL", "HARD", "EXPERT", "MASTER", "APPEND"]
@@ -109,8 +106,8 @@ def OCRResult(img):
 def createResponse(images):
     listJson = []
     for i in images:
-        imgBytes = base64.b64decode(i)
-        np_arr = np.frombuffer(imgBytes, dtype=np.uint8)
+        #imgBytes = base64.b64decode(i)
+        np_arr = np.frombuffer(i, dtype=np.uint8)
         img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
         listJson.append(OCRResult(img))
 
