@@ -6,24 +6,25 @@ export type ResultOCRResponse = {//OCRからの返り値想定 別でエラー�
   songTitle: string;
   difficulty: string;
 
-  judgementJson: Record<string, Number>;
-  APScore: Number;
-  APRate: Number;
-  FCScore: Number;
-  FCRate: Number;
-  lamp?: string;
+  PERFECT: number;
+  GREAT: number;
+  GOOD: number;
+  BAD: number;
+  MISS: number;
+  APScore: number;
+  APRate: number;
+  FCScore: number;
+  FCRate: number;
+  lamp: number;
 }
 
 export type ResultRegisterRequest = {//データベースに投げるひな形
   //は飛んでくるやつ横流し+ID系くらいになります
-  userId: Number;
-  gameId: Number;
-  OCRResponse: ResultOCRResponse;
+  userId: number;
+  results: ResultOCRResponse[];
 }
 
 export type ResultSearchRequest = {//フロントから飛んでくる検索用ひな形
-  gameId: Number;
-  userId: Number;
   songTitle?: string[];
   difficulty?: string[];
 

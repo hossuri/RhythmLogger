@@ -7,7 +7,7 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # 本番では "http://localhost:3000" などに限定推奨
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -16,13 +16,10 @@ app.add_middleware(
 async def ocr(
     images: list[UploadFile] = File()
 ):
+
     imageList = [await img.read() for img in images]
-    print("a")
+
     responseOCR = saitohkosuke.createResponse(imageList)
-
-    print("b")
-
-    print(responseOCR)
 
     return {"body": responseOCR}
 

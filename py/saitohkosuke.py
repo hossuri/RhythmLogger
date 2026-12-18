@@ -7,7 +7,7 @@ from decimal import Decimal, ROUND_DOWN
 import numpy as np
 
 songs = ["六兆年と一夜物語", "千本桜", "メルト", "ワールドイズマイン", "テオ", "初音ミクの激唱", "Tell Your World", "星界ちゃんと可不ちゃんのおつかい合騒曲", "初音ミクの消失", "ÅMARA(大未来電脳)", "ULTIM@TE☆BE∀M!!", "M@GICAL☆CURE! LOVE ♥ SHOT!", "初音狂奏曲第01番「彗惺」", "地球最後の告白を"]
-difficulty = ["EASY", "NORMAL", "HARD", "EXPERT", "MASTER", "APPEND"]
+difficulties = ["EASY", "NORMAL", "HARD", "EXPERT", "MASTER", "APPEND"]
 hantei = ["PERFECT", "GREAT", "GOOD", "BAD", "MISS"]
 
 pyocr.tesseract.TESSERACT_CMD = r"C:\soft\Tesseract\tesseract.exe"
@@ -27,7 +27,7 @@ def matchStr(text, list):
 def OCRResult(img):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     
-    diff = tool.image_to_string(Image.fromarray(img[105:160, 650:840]), lang="eng", builder=diffBuilder)
+    difficulty = tool.image_to_string(Image.fromarray(img[105:160, 650:840]), lang="eng", builder=diffBuilder)
 
     #cv2.imwrite(os.path.join(BASE_DIR, "gray", str(i)+".png"), img[105:160 ,650 : 840])
 
@@ -59,7 +59,7 @@ def OCRResult(img):
 
     title= tool.image_to_string(img_title, lang="jpn", builder = titleBuilder)
     title = matchStr(title, songs)
-    diff = matchStr(diff, difficulty)
+    difficulty = matchStr(difficulty, difficulties)
 
     for i in range (5):
         img_int = img[top+70*i: bottom+70*i, 680: 860]
@@ -81,19 +81,23 @@ def OCRResult(img):
     FCrate = float(Decimal(str(100*float(FCScore)/maxFC)).quantize(Decimal("0.001"), rounding = ROUND_DOWN))
 
     if APrate == 100:
-        lamp = "AP"
+        lamp = 2
     elif FCrate == 100:
-        lamp = "FC"
+        lamp = 1
     else:
-        lamp = None
+        lamp = 0
 
     hina= {
         #"gameId": gameId,
         #"userId": userId,
         "songTitle": title,
-        "difficulty": diff,
+        "difficulty": difficulty,
         #"playMode": playMode,
-        "judgementJson": judgementJson,
+        "PERFECT": judgementJson["PERFECT"],
+        "GREAT": judgementJson["GREAT"],
+        "GOOD": judgementJson["GOOD"],
+        "BAD": judgementJson["BAD"],
+        "MISS": judgementJson["MISS"],
         "APScore": APScore,
         "APrate": APrate,
         "FCScore": FCScore,

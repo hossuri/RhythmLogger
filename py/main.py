@@ -1,32 +1,27 @@
-import os
-import cv2
-import json
+from fastapi import FastAPI, UploadFile, File, Form
+from fastapi.middleware.cors import CORSMiddleware
 import saitohkosuke
-import time
+import uvicorn
 
-BASE_DIR = os.path.dirname(__file__)
+app = FastAPI()
 
-img1 = os.path.join(BASE_DIR, "img", "IMG_7561.PNG")
-img2 = os.path.join(BASE_DIR, "img", "IMG_7562.PNG")
-img3 = os.path.join(BASE_DIR, "img", "IMG_8068.PNG")
-img4 = os.path.join(BASE_DIR, "img", "IMG_8069.PNG")
-img5 = os.path.join(BASE_DIR, "img", "IMG_8070.PNG")
-img6 = os.path.join(BASE_DIR, "img", "IMG_8071.PNG")
-img7 = os.path.join(BASE_DIR, "img", "IMG_8140.PNG")
-img8 = os.path.join(BASE_DIR, "img", "IMG_8142.PNG")
-img9 = os.path.join(BASE_DIR, "img", "IMG_8143.PNG")
-img10 = os.path.join(BASE_DIR, "img", "IMG_8144.PNG")
-img11 = os.path.join(BASE_DIR, "img", "IMG_8146.PNG")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-imgs = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11]
-images = []
+@app.post("/api/ocr")
+async def ocr(
+    images: list[UploadFile] = File()
+):
 
-for i in imgs:
-    images.append(cv2.imread(i))
+    imageList = [await img.read() for img in images]
 
-start = time.perf_counter()
+    responseOCR = saitohkosuke.createResponse(imageList)
 
-print(saitohkosuke.createResponse(0, 0, images, "solo"))
+    return {"body": responseOCR}
 
-elapsed = time.perf_counter() - start
-print(f"{elapsed:.4f} 秒")
+if __name__ == "__main__":
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
