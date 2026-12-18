@@ -1,0 +1,5 @@
+honoに画像飛ばしてhonoがPythonのServerに投げてOCRして
+honoに返してhonoからJson帰ってくるようにできた
+早くsaitohkosukeの中身をきちんとしたい
+
+次からReactなのでReactの勉強をしないといけない

@@ -1,7 +1,7 @@
 import requests
 import os
 import cv2
-import json
+import time
 
 URL = "http://localhost:5173/api/results/ocr"
 TIMEOUT = 60
@@ -30,5 +30,11 @@ for i in imgs:
 
     images.append(("images", ("images", buf.tobytes(), "image/png")))
 
+start = time.perf_counter()
+
 res = requests.post(URL, files=images)
+
+end=time.perf_counter()
 print(res.json()["body"])
+
+print("{:.2f}".format((end-start)))
