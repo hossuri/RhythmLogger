@@ -5,32 +5,29 @@ import * as hinagata from "./hinagata"
 
 const app = new Hono()
 
+const urlOCR = "http://localhost:8000/api/postOCR";
+
+
 async function sendToPython(request: hinagata.ResultOCRRequest){
-  const formData = new FormData();
-
-  formData.append("gameId", request["gameId"]);
-  formData.append("uesrId", request["userId"]);
-
-  for (const image of request["imageFiles"]){
-    formData.append("images", image);
-  }
 
   const response =
     await fetch(
-      "URL",
+      urlOCR,
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(request)
       }
     );
+
+    const data = await response.json() as hinagata.ResultOCRResponse[];
   
-  return [];
+  return data;
 }
 
-async function insertResult(result: hinagata.ResultRegisterRequest){
+async function insertResult(result: hinagata.ResultOCRResponse, gameId: Number, userId: Number){
   const queryResult = await db.query(
     `
     INSERT INTO results (
@@ -40,7 +37,6 @@ async function insertResult(result: hinagata.ResultRegisterRequest){
       judgement_json,
       raw_score,
       rate,
-      rank,
       lamp,
       played_at 
     )
@@ -65,16 +61,14 @@ async function insertResult(result: hinagata.ResultRegisterRequest){
         AND c.difficulty = $11
         `,
         [
-            result.userId,
+            userId,
             result.playMode,
             JSON.stringify(result.judgementJson),
             result.rawScore,
             result.rate,
-            result.rank,
             result.lamp,
-            result.playedAt,
 
-            result.gameId,
+            gameId,
             result.songTitle,
             result.difficulty
         ]
@@ -93,17 +87,20 @@ app.post("/upload_results", async (c) =>{
   // pythonに送信
   const body = await c.req.parseBody();
 
-  const gameId = Number(body["gameId"]);
-  const userId = Number(body["userId"]);
-  const images = body["images"];
+  /*const gameId = Number(body["gameId"]);
+  const userId = Number(body["userId"]);*/
+  let gameId = 0;
+  let userId = 0;
+  const images = body["images"] as string;
 
-  const imageFiles = (Array.isArray(images)
+  /*const imageFiles = (Array.isArray(images)
     ?images
     :[images]).filter(
       (item): item is File =>
         item instanceof File
-    );
-  const results = await sendToPython({gameId, userId, imageFiles});
+    );*/
+
+  let results = await sendToPython({images});
   
   // 返ってきたOCR結果をデータベースに登録
 
@@ -114,7 +111,7 @@ app.post("/upload_results", async (c) =>{
 
     try{
 
-      await insertResult(result);
+      await insertResult(result, 0, 0);
 
       success.push(result);
     }catch (error) {

@@ -18,4 +18,4 @@ users(基本情報)
 user_id|user_name|email|created_at|updated_at|password_hash
 
 results(結果保存)
-results_id|user_id|chart_id|play_mode|judgement_json|fastlate|raw_score|rate|lamp|played_at
+results_id|user_id|chart_id|play_mode|judgement_json||APScore|APRate|FCScore|FCRate|lamp|played_at

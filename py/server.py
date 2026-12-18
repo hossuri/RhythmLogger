@@ -31,8 +31,6 @@ class Handler(BaseHTTPRequestHandler):
 
         try:
             data = json.loads(body.decode("utf-8"))
-            gameId = data["gameId"]
-            userId = data["userId"]
             images = data["images"]
         except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError):
             self.send_json(400, {"error": "Invalid request"})
@@ -42,7 +40,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(400, {"error": "message is required"})
             return"""
 
-        responseOCR = saitohkosuke.createResponse(gameId, userId, images, "solo")
+        responseOCR = saitohkosuke.createResponse(images)
 
         print(responseOCR)
 

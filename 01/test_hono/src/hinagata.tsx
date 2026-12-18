@@ -1,15 +1,16 @@
 export type ResultOCRRequest = {//OCR用ひな形
-  imageFiles: File[]
+  images: string[]
 }
 
 export type ResultOCRResponse = {//OCRからの返り値想定 別でエラーはいたフラグとかも作ろうかな
   songTitle: string;
   difficulty: string;
 
-  playMode?: string;
-  judgementJson: Record<string, number>;
-  rawScore: number;
-  rate: number;
+  judgementJson: Record<string, Number>;
+  APScore: Number;
+  APRate: Number;
+  FCScore: Number;
+  FCRate: Number;
   lamp?: string;
 }
 
@@ -19,10 +20,9 @@ export type ResultRegisterRequest = {//データベースに投げるひな形
   songTitle: string;
   difficulty: string;
   playMode?: string;
-  judgementJson: Record<string, number>;
+  judgementJson: Record<string, Number>;
   rawScore: number;
   rate: number;
-  rank?: string;
   lamp?: string;
   playedAt: string;
 }

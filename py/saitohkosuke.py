@@ -27,7 +27,7 @@ def matchStr(text, list):
     matches = difflib.get_close_matches(text, list, n=1, cutoff=0.0)
     return matches[0] if matches else None
 
-def OCRResult(gameId, userId, img, playMode):
+def OCRResult(img):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     
     diff = tool.image_to_string(Image.fromarray(img[105:160, 650:840]), lang="eng", builder=diffBuilder)
@@ -91,11 +91,11 @@ def OCRResult(gameId, userId, img, playMode):
         lamp = None
 
     hina= {
-        "gameId": gameId,
-        "userId": userId,
+        #"gameId": gameId,
+        #"userId": userId,
         "songTitle": title,
         "difficulty": diff,
-        "playMode": playMode,
+        #"playMode": playMode,
         "judgementJson": judgementJson,
         "APScore": APScore,
         "APrate": APrate,
@@ -106,12 +106,12 @@ def OCRResult(gameId, userId, img, playMode):
 
     return hina
 
-def createResponse(gameId, userId, images, playMode):
+def createResponse(images):
     listJson = []
     for i in images:
         imgBytes = base64.b64decode(i)
         np_arr = np.frombuffer(imgBytes, dtype=np.uint8)
         img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
-        listJson.append(OCRResult(gameId, userId, img, playMode))
+        listJson.append(OCRResult(img))
 
     return listJson

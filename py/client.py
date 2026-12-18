@@ -50,8 +50,8 @@ try:
         print("POST Status:", response.status)
         response_body = response.read().decode("utf-8")
 
-    added_message = json.loads(response_body)
-    print(added_message)
+    response_message = json.loads(response_body)
+    print(response_message)
 
 except HTTPError as error:
     try:

@@ -2,5 +2,8 @@
   "devDependencies": {
     "@types/pg": "^8.23.1",
     "pg": "^8.23.1"
+  },
+  "dependencies": {
+    "open": "^11.0.4"
   }
 }
